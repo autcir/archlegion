@@ -26,4 +26,4 @@ the Lenovo Legion Y520, oriented towards DevOps and development work.
   second `2>/dev/null`, leaving two redirections competing for stderr
 - `config/dotfiles/picom/a.sh` had no shebang
 
-[1.0.0]: https://github.com/ciroautuori/archlegion/releases/tag/v1.0.0
+[1.0.0]: https://github.com/autcir/archlegion/releases/tag/v1.0.0
