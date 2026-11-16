@@ -141,7 +141,7 @@ After base Arch Linux installation, run the automated suite:
 
 ```bash
 # 1. Clone this repository
-git clone https://github.com/ciroautuori/archlegion.git
+git clone https://github.com/autcir/archlegion.git
 cd archlegion
 
 # 2. Configure your settings
