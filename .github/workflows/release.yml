@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: [self-hosted, soliso, autcir, archlegion]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:

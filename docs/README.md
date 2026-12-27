@@ -72,9 +72,8 @@ Follow the step-by-step guide below for a complete manual installation.
 Use the **PACUSER v2.0** suite for automated post-installation:
 
 ```bash
-cd ../pacuser
-cp app/config/pacuser.conf app/config/pacuser.conf.local
-nano app/config/pacuser.conf.local  # Customize your settings
+cd archlegion
+nano config/pacuser.conf  # Customize your settings
 ./pacmaster.sh
 ```
 

@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev ]
 
 permissions:
   contents: read
@@ -12,15 +12,12 @@ permissions:
 jobs:
   shellcheck:
     name: ShellCheck
-    # GitHub-hosted runners are unavailable (the account is billing-locked:
-    # every hosted job failed in 2s), so CI runs on soliso-autcir-archlegion. Pull
-    # requests from outside contributors need maintainer approval first.
-    runs-on: [self-hosted, soliso, autcir, archlegion]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
 
-      # shellcheck is installed on the runner host (pacman); fail loudly if it
+      # shellcheck comes with the runner image; fail loudly if it
       # ever goes missing instead of silently checking nothing.
       - name: Check shellcheck is available
         run: shellcheck --version
@@ -40,7 +37,7 @@ jobs:
 
   syntax:
     name: Bash syntax
-    runs-on: [self-hosted, soliso, autcir, archlegion]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -62,9 +59,20 @@ jobs:
           done < <(git ls-files '*.sh'; git ls-files scripts/)
           exit "$fail"
 
+  start:
+    name: The main command starts
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # It changes nothing: finds every phase and parses it, through the same command the README gives.
+      - name: ./pacmaster.sh --test
+        run: ./pacmaster.sh --test
+
   permissions:
     name: Executable bits
-    runs-on: [self-hosted, soliso, autcir, archlegion]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -86,7 +94,7 @@ jobs:
 
   secrets:
     name: No committed secrets
-    runs-on: [self-hosted, soliso, autcir, archlegion]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7

@@ -8,7 +8,7 @@ set -euo pipefail
 # Directory
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 readonly SCRIPT_DIR
-readonly SCRIPTS_DIR="$SCRIPT_DIR/scripts"
+readonly SCRIPTS_DIR="$SCRIPT_DIR"
 source "$SCRIPTS_DIR/lib/utils.sh"
 
 # Fasi
@@ -59,11 +59,11 @@ test_all() {
                 log_success "[OK] $script sintassi corretta"
             else
                 log_error "[FAIL] $script errore sintassi"
-                ((errors++))
+                errors=$((errors + 1))
             fi
         else
             log_error "[FAIL] $script NON TROVATO"
-            ((errors++))
+            errors=$((errors + 1))
         fi
     done
     
