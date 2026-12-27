@@ -9,12 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `./pacmaster.sh` looked for a folder that does not exist and stopped at once. It now starts, and CI runs `./pacmaster.sh --test` on every push.
+- `./pacmaster.sh` looked for a folder that does not exist and stopped at once. It now starts; `./pacmaster.sh --test` proves it.
 
 ### Changed
 
 - A shorter README, with only what the scripts do.
-- CI and releases run on GitHub's own machines.
+- The workflows are written for GitHub's own machines; for now the checks are run by hand.
 
 ## [1.0.0] - 2026-07-28
 

@@ -1,6 +1,5 @@
 # ArchLegion
 
-[![CI](https://github.com/autcir/archlegion/actions/workflows/ci.yml/badge.svg)](https://github.com/autcir/archlegion/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 Turns a fresh Arch Linux into a development workstation, one phase at a time. Written for a Lenovo Legion Y520 and tested on that laptop.
